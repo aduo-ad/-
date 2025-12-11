@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>es-demo-vite</title>
+  <link rel="stylesheet" href="cherry.css">
+</head>
+<body>
+<div id="app">
+  <h1>Cherry记事本</h1>
+  <div class="box">
+    <input type="text" placeholder="请输入任务" v-model="todotext">
+    <button id="add" @click="ADD()">添加任务</button>
+    <ul class="todolist">
+      <li class="todo" v-for="(item,index) in list" :key="item">
+        <div class="show">
+          <span class="index">{{ index+1 }}.  {{ item.text }}</span>
+          <button id="del" @click="del(item.id)">x</button>
+        </div>
+      </li>
+    </ul>
+    <div class="footer" v-show="list.length > 0">
+      <span id="sum">合计：<strong>{{ list.length }}</strong></span>
+      <button id="clear" @click="dele">清空任务</button>
+    </div>
+    <div class="box1">
+      <div class="box2"></div>
+    </div>
+  </div>
+</div>
+<!--  <script src="src/vue.js"></script>-->
+<script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
+<script>
+  const app = new Vue({
+    el:'#app',
+    data: {
+      todotext:'',
+      // list:[
+      //   {id:1,text:'打篮球一个小时'},
+      // ],
+      list:[],//未添加任何事件
+      isshow:true,
+    },
+    methods: {
+      ADD(){
+        if(this.todotext === ''){
+          alert('输入不能为空！')
+          return
+        }
+        this.list.unshift({//放在数组前面
+          id:+new Date(),
+          text:this.todotext
+        })
+        this.todotext = ''
+      },
+      del(id){
+        // console.log(id)
+        this.list = this.list.filter((item)=>{
+          return item.id !== id;
+        })
+        if(this.list.length < 1){
+        }
+      },
+      dele(){
+        this.list = []
+      }
+    }
+  })
+</script>
+</body>
+</html>
